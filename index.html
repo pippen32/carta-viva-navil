@@ -52,12 +52,14 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
 .duo{margin-top:38px;text-align:center}
 .duo h2{font-family:"Snell Roundhand","Brush Script MT","Apple Chancery","Segoe Script",cursive;
  font-weight:normal;font-size:40px;color:var(--wine2)}
-.duo .pair{display:flex;gap:14px;justify-content:center;margin-top:16px}
-.duo figure{flex:1;max-width:300px}
 .duo .fr{border:2px solid var(--gold2);border-radius:14px;overflow:hidden;
- box-shadow:0 14px 36px rgba(142,47,50,.18);background:#fff}
-.duo img{display:block;width:100%;height:300px;object-fit:cover;object-position:center 22%}
-.duo figure.ella img{object-position:center 18%}
+ box-shadow:0 14px 36px rgba(142,47,50,.18);background:#fff;line-height:0}
+.duo .mainph{margin-top:16px}
+.duo .mainph img{display:block;width:100%;height:460px;object-fit:cover;object-position:center 30%}
+.duo .gal{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.duo .gal figure{flex:1}
+.duo .gal img{display:block;width:100%;height:200px;object-fit:cover;object-position:center 22%}
+.duo .gal figure.p3 img{object-position:center 12%}
 .duo figcaption{margin-top:8px;font-family:"Snell Roundhand","Brush Script MT","Apple Chancery","Segoe Script",cursive;
  font-size:26px;color:var(--gold)}
 .vsec{margin-top:44px;text-align:center}
@@ -85,7 +87,8 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
 .lb .cap{margin-top:16px;color:#fdf3dd;font-style:italic;text-align:center;max-width:520px;font-size:16.5px;line-height:1.6}
 .lb .x{margin-top:18px;color:#3a2403;background:linear-gradient(92deg,var(--gold2),var(--goldsoft));
  border:none;font-family:Georgia,serif;font-weight:bold;font-size:15.5px;padding:11px 26px;border-radius:24px;cursor:pointer}
-@media(max-width:480px){body{font-size:17px}.letter{padding:26px 19px 22px}.duo img{height:230px}}
+@media(max-width:480px){body{font-size:17px}.letter{padding:26px 19px 22px}
+.duo .mainph img{height:350px}.duo .gal img{height:132px}.duo .gal{gap:9px}}
 </style></head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
@@ -114,14 +117,19 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
 
  <section class="duo reveal" id="cierre">
   <h2>Nosotros dos</h2>
-  <div class="pair">
-   <figure class="ella">
-    <div class="fr"><img src="navil.jpg" alt="Navil"></div>
-    <figcaption>Navil</figcaption>
+  <figure class="mainph">
+   <div class="fr"><img src="pareja-6.jpg" alt="Navil abrazando a Omar por detrás, sonriendo"></div>
+   <figcaption>Tú y yo</figcaption>
+  </figure>
+  <div class="gal">
+   <figure>
+    <div class="fr"><img src="pareja-1.jpg" alt="Omar y Navil sonriendo a cámara"></div>
    </figure>
-   <figure class="el">
-    <div class="fr"><img src="omar.jpg" alt="Omar"></div>
-    <figcaption>Omar</figcaption>
+   <figure class="p3">
+    <div class="fr"><img src="pareja-3.jpg" alt="Omar y Navil con sombreros vaqueros en la fiesta"></div>
+   </figure>
+   <figure>
+    <div class="fr"><img src="pareja-5.jpg" alt="Omar y Navil, cabeza con cabeza"></div>
    </figure>
   </div>
  </section>
@@ -152,10 +160,10 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
 
 <script>
 var FOTOS = {
- ella:    {src: "navil.jpg", cap: "Tú, Navil — la dueña de esta carta."},
- familia: {src: "omar.jpg",  cap: "Omar — tu familia, el que te escribe estas líneas."},
- bonito:  {src: "navil.jpg", cap: "Que el próximo año nos encuentre juntos."},
- firma:   {src: "omar.jpg",  cap: "Tu Omar — el de esta firma, el de siempre."}
+ ella:    {src: "pareja-1.jpg", cap: "Tú y yo, Navil — así quiero que nos encuentre este año."},
+ familia: {src: "pareja-6.jpg", cap: "Mi única familia: tú, abrazándome así."},
+ bonito:  {src: "pareja-3.jpg", cap: "Que el próximo año nos traiga más momentos así."},
+ firma:   {src: "pareja-5.jpg", cap: "Tu Omar — cabeza con cabeza, como siempre."}
 };
 var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
 function abrirFoto(k){
