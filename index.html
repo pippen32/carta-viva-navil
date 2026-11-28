@@ -19,6 +19,12 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
  animation:fallDown linear infinite;text-shadow:0 0 8px rgba(217,169,44,.45)}
 @keyframes fallDown{0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:0}
  10%{opacity:.55}55%{opacity:.35}100%{transform:translateY(114vh) translateX(4vw) rotate(160deg);opacity:0}}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.hearts span{position:absolute;bottom:-6vh;opacity:0;
+ animation:riseUp linear infinite;text-shadow:0 0 10px rgba(194,91,94,.30)}
+@keyframes riseUp{0%{transform:translateY(0) translateX(0) rotate(-6deg);opacity:0}
+ 12%{opacity:.26}50%{transform:translateY(-55vh) translateX(2.5vw) rotate(7deg)}
+ 88%{opacity:.16}100%{transform:translateY(-114vh) translateX(-1.5vw) rotate(-5deg);opacity:0}}
 .page{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:40px 20px 64px}
 .env{text-align:center;margin-bottom:8px}
 .env .over{letter-spacing:3.5px;font-size:11.5px;color:var(--wine);text-transform:uppercase}
@@ -26,7 +32,10 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
  font-size:clamp(72px,22vw,120px);font-weight:normal;line-height:1.05;margin:2px 0 0;
  background:linear-gradient(92deg,#9a6b06,var(--gold2) 45%,#8a5f04 70%,var(--goldsoft));
  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
- filter:drop-shadow(0 3px 10px rgba(154,107,6,.25))}
+ filter:drop-shadow(0 3px 10px rgba(154,107,6,.25));
+ animation:writeIn 2.1s cubic-bezier(.45,0,.2,1) .2s both}
+@keyframes writeIn{0%{clip-path:inset(-14% 103% -14% -3%);opacity:.3}
+ 55%{opacity:1}100%{clip-path:inset(-14% -5% -14% -3%);opacity:1}}
 .env .date{color:var(--mut);font-style:italic;font-size:15.5px;margin-top:2px}
 .env .rule{width:150px;height:2px;margin:20px auto 0;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
 .env .hint{margin-top:16px;font-size:13.5px;font-style:italic;color:var(--mut)}
@@ -38,10 +47,17 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
  font-size:34px;color:var(--wine2);line-height:1.3}
 .letter p.dropcap::first-letter{font-size:54px;line-height:.85;color:var(--wine);
  float:left;padding:7px 10px 0 0;font-style:italic}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
 .reveal.in{opacity:1;transform:none}
 .plink{color:#a57608;text-decoration:underline;text-decoration-color:rgba(184,134,11,.6);
- text-underline-offset:3px;cursor:pointer;font-style:italic;white-space:nowrap;font-weight:bold}
+ text-underline-offset:3px;cursor:pointer;font-style:italic;white-space:nowrap;font-weight:bold;
+ display:inline-block;position:relative;
+ background-image:linear-gradient(105deg,rgba(243,210,122,0) 35%,rgba(243,210,122,.70) 50%,rgba(243,210,122,0) 65%);
+ background-size:230% 100%;background-repeat:no-repeat;background-position:130% 0;
+ animation:shine 3.6s ease-in-out infinite,latido 2.8s ease-in-out infinite}
+@keyframes shine{0%{background-position:130% 0}55%,100%{background-position:-95% 0}}
+@keyframes latido{0%,100%{transform:scale(1);text-shadow:0 0 0 rgba(217,169,44,0)}
+ 50%{transform:scale(1.05);text-shadow:0 0 14px rgba(217,169,44,.5)}}
 .plink:active{color:var(--wine)}
 .plink::after{content:" ❧";font-size:12px;color:var(--gold2);text-decoration:none}
 .sign{margin-top:30px;text-align:right}
@@ -55,11 +71,18 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
 .duo .fr{border:2px solid var(--gold2);border-radius:14px;overflow:hidden;
  box-shadow:0 14px 36px rgba(142,47,50,.18);background:#fff;line-height:0}
 .duo .mainph{margin-top:16px}
-.duo .mainph img{display:block;width:100%;height:460px;object-fit:cover;object-position:center 30%}
+.duo .mainph img{display:block;width:100%;height:460px;object-fit:cover;object-position:center 30%;
+ transform-origin:50% 30%;animation:kbA 22s ease-in-out infinite alternate}
 .duo .gal{display:flex;gap:12px;justify-content:center;margin-top:14px}
 .duo .gal figure{flex:1}
-.duo .gal img{display:block;width:100%;height:200px;object-fit:cover;object-position:center 22%}
+.duo .gal img{display:block;width:100%;height:200px;object-fit:cover;object-position:center 22%;
+ transform-origin:50% 25%}
+.duo .gal figure:nth-child(1) img{animation:kbB 17s ease-in-out infinite alternate}
+.duo .gal figure:nth-child(2) img{animation:kbA 19s ease-in-out -6s infinite alternate}
+.duo .gal figure:nth-child(3) img{animation:kbB 15s ease-in-out -3s infinite alternate}
 .duo .gal figure.p3 img{object-position:center 12%}
+@keyframes kbA{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.16) translate(-1.6%,1.8%)}}
+@keyframes kbB{from{transform:scale(1.15) translate(1.6%,-1.2%)}to{transform:scale(1.03) translate(0,0)}}
 .duo figcaption{margin-top:8px;font-family:"Snell Roundhand","Brush Script MT","Apple Chancery","Segoe Script",cursive;
  font-size:26px;color:var(--gold)}
 .vsec{margin-top:44px;text-align:center}
@@ -71,16 +94,30 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
 .vsec .vcap{margin-top:10px;font-size:14px;font-style:italic;color:var(--mut)}
 .seal{margin:42px auto 6px;width:132px;height:132px;border-radius:50%;position:relative;
  background:radial-gradient(circle at 35% 30%,#a83a3e,var(--wine2) 72%);
- border:2px solid var(--gold2);transform:rotate(-7deg);
+ border:2px solid var(--gold2);transform:rotate(-7deg);opacity:0;
  box-shadow:0 10px 30px rgba(109,31,36,.35),inset 0 0 0 5px rgba(243,210,122,.25);
  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.seal.in{animation:stampIn .6s cubic-bezier(.25,1.3,.4,1) both}
+.seal.in::after{content:"";position:absolute;inset:-7px;border-radius:50%;pointer-events:none;
+ border:2px solid rgba(142,47,50,.5);animation:ringOut .8s ease-out .15s both}
+@keyframes stampIn{0%{transform:scale(2.35) rotate(6deg);opacity:0}
+ 55%{transform:scale(.93) rotate(-8.6deg);opacity:1}
+ 78%{transform:scale(1.045) rotate(-6.5deg)}100%{transform:scale(1) rotate(-7deg);opacity:1}}
+@keyframes ringOut{from{transform:scale(.82);opacity:.85}to{transform:scale(1.4);opacity:0}}
 .seal .h{color:var(--goldsoft);font-size:21px;line-height:1}
 .seal b{color:#ffe9a8;font-size:12.5px;letter-spacing:1.6px;margin-top:4px;font-family:Georgia,serif}
 .seal small{color:#f3d9c8;font-size:8.6px;letter-spacing:1.2px;margin-top:3px;padding:0 14px;line-height:1.5}
 .brand{text-align:center;margin-top:16px;color:var(--mut);font-size:12.5px;letter-spacing:1px}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(43,16,10,.94);display:none;
  flex-direction:column;align-items:center;justify-content:center;padding:20px}
-.lb.open{display:flex}
+.lb.open{display:flex;animation:lbBg .35s ease}
+.lb.open .fr{animation:lbZoom .5s cubic-bezier(.2,1.25,.35,1) both}
+.lb.open .cap{animation:lbUp .5s ease .12s both}
+.lb.open .x{animation:lbUp .5s ease .2s both}
+@keyframes lbBg{from{opacity:0}to{opacity:1}}
+@keyframes lbZoom{from{transform:scale(.84) translateY(14px);opacity:0}
+ to{transform:scale(1) translateY(0);opacity:1}}
+@keyframes lbUp{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 .lb .fr{border:2px solid var(--gold2);border-radius:14px;overflow:hidden;max-width:100%;
  box-shadow:0 24px 70px rgba(0,0,0,.7);background:#000;line-height:0}
 .lb img{max-width:100%;max-height:74vh;display:block}
@@ -89,9 +126,19 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
  border:none;font-family:Georgia,serif;font-weight:bold;font-size:15.5px;padding:11px 26px;border-radius:24px;cursor:pointer}
 @media(max-width:480px){body{font-size:17px}.letter{padding:26px 19px 22px}
 .duo .mainph img{height:350px}.duo .gal img{height:132px}.duo .gal{gap:9px}}
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ .reveal{opacity:1!important;transform:none!important}
+ .seal{opacity:1!important;transform:rotate(-7deg)!important}
+ .env h1{clip-path:none!important;opacity:1!important}
+ .duo img{transform:none!important}
+ .snow span,.hearts span{display:none!important}
+}
 </style></head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
 <main class="page">
  <div class="env">
   <div class="over">Una carta viva · Solo para ti</div>
@@ -103,12 +150,12 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
 
  <article class="letter">
   <p class="salut reveal">Buenos días, <span class="plink" data-k="ella">Navil</span>.</p>
-  <p class="reveal dropcap">En esta Navidad quiero que sepas algo que llevo en el corazón: sé que sientes que la relación no va bien, y no te voy a decir que no lo noto.</p>
+  <p class="reveal dropcap">En <span class="plink" data-k="navidad">esta Navidad</span> quiero que sepas algo que llevo en el corazón: sé que sientes que la relación no va bien, y no te voy a decir que no lo noto.</p>
   <p class="reveal">Pero mi mayor anhelo es que estemos bien, y seguiré tratando de mejorar cada día.</p>
-  <p class="reveal">Para mí es bien importante pasar esta Navidad y este nuevo año contigo; nunca lo he podido hacer, y lo deseo de verdad.</p>
+  <p class="reveal">Para mí es bien importante pasar esta Navidad y <span class="plink" data-k="anonuevo">este nuevo año</span> <span class="plink" data-k="contigo">contigo</span>; nunca lo he podido hacer, y lo deseo de verdad.</p>
   <p class="reveal">Quiero que sepas que tú eres <span class="plink" data-k="familia">mi única familia</span> ahora mismo, tú y tu familia extendida; yo no tengo a más nadie.</p>
   <p class="reveal">La estoy pasando mal y cargo con muchas cosas que tú no sabes.</p>
-  <p class="reveal">Solo te pido que me des la oportunidad de acompañarme en este mal momento, y que veamos el próximo año como algo bueno, <span class="plink" data-k="bonito">algo bonito</span>, juntos.</p>
+  <p class="reveal">Solo te pido que me des la oportunidad de acompañarme en este mal momento, y que veamos el próximo año como algo bueno, <span class="plink" data-k="bonito">algo bonito</span>, <span class="plink" data-k="juntos">juntos</span>.</p>
   <div class="sign reveal">
    <div class="con">Con amor,</div>
    <div class="name"><span class="plink" data-k="firma">tu Omar</span></div>
@@ -123,13 +170,13 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
   </figure>
   <div class="gal">
    <figure>
+    <div class="fr"><img src="pareja-7.jpg" alt="Navil mandando un beso al frente y Omar detrás apoyado en ella, fondo rosado de luces"></div>
+   </figure>
+   <figure>
     <div class="fr"><img src="pareja-1.jpg" alt="Omar y Navil sonriendo a cámara"></div>
    </figure>
    <figure class="p3">
     <div class="fr"><img src="pareja-3.jpg" alt="Omar y Navil con sombreros vaqueros en la fiesta"></div>
-   </figure>
-   <figure>
-    <div class="fr"><img src="pareja-5.jpg" alt="Omar y Navil, cabeza con cabeza"></div>
    </figure>
   </div>
  </section>
@@ -144,7 +191,7 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
   <div class="vcap">La misma carta, leída en voz alta — dale play cuando estés lista.</div>
  </section>
 
- <div class="seal" aria-label="Sello de la carta">
+ <div class="seal" id="sello" aria-label="Sello de la carta">
   <div class="h">♥</div>
   <b>O ♥ N</b>
   <small>CON AMOR · NAVIDAD 2026</small>
@@ -160,9 +207,13 @@ body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2)
 
 <script>
 var FOTOS = {
- ella:    {src: "pareja-1.jpg", cap: "Tú y yo, Navil — así quiero que nos encuentre este año."},
+ ella:    {src: "ella-3.jpg",   cap: "Tú, Navil — con esa sonrisa que me desarma."},
+ navidad: {src: "ella-2.jpg",   cap: "Mi reina de fiesta — así te quiero ver esta Navidad."},
+ anonuevo:{src: "pareja-2.jpg", cap: "Que el Año Nuevo nos agarre así, juntitos."},
+ contigo: {src: "pareja-7.jpg", cap: "Contigo quiero pasarlo todo: esta Navidad y cada año que venga."},
  familia: {src: "pareja-6.jpg", cap: "Mi única familia: tú, abrazándome así."},
- bonito:  {src: "pareja-3.jpg", cap: "Que el próximo año nos traiga más momentos así."},
+ bonito:  {src: "ella-1.jpg",   cap: "Algo bonito… eres tú."},
+ juntos:  {src: "pareja-7.jpg", cap: "Juntos, siempre — tú al frente y yo cuidándote."},
  firma:   {src: "pareja-5.jpg", cap: "Tu Omar — cabeza con cabeza, como siempre."}
 };
 var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
@@ -177,6 +228,7 @@ function cerrarFoto(){ lb.classList.remove('open'); document.body.style.overflow
 var links = document.querySelectorAll('.plink');
 for (var i = 0; i < links.length; i++){
  links[i].addEventListener('click', function(){ abrirFoto(this.getAttribute('data-k')); });
+ links[i].style.animationDelay = (i * 0.45) + 's, ' + (i * 0.3) + 's';
 }
 document.getElementById('lbClose').addEventListener('click', cerrarFoto);
 lb.addEventListener('click', function(e){ if (e.target === lb) cerrarFoto(); });
@@ -192,14 +244,46 @@ for (var s = 0; s < 22; s++){
  snow.appendChild(sp);
 }
 
+var hearts = document.getElementById('hearts');
+var hchars = ['♥','♥','❀','♥','❀','♥','♥'];
+for (var h = 0; h < 7; h++){
+ var hp = document.createElement('span');
+ hp.textContent = hchars[h];
+ hp.style.left = (6 + Math.random() * 88) + 'vw';
+ hp.style.fontSize = (11 + Math.random() * 10) + 'px';
+ hp.style.color = (h % 3 === 2) ? '#d9a92c' : '#c25b5e';
+ hp.style.animationDuration = (17 + Math.random() * 13) + 's';
+ hp.style.animationDelay = (-Math.random() * 26) + 's';
+ hearts.appendChild(hp);
+}
+
 var rev = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window){
  var io = new IntersectionObserver(function(es){
-  es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  es.forEach(function(e, idx){
+   if (e.isIntersecting){
+    e.target.style.transitionDelay = Math.min(idx * 0.09, 0.35) + 's';
+    e.target.classList.add('in');
+    io.unobserve(e.target);
+   }
+  });
  }, {threshold: 0.12});
  rev.forEach(function(el){ io.observe(el); });
 } else {
  rev.forEach(function(el){ el.classList.add('in'); });
+}
+
+var sello = document.getElementById('sello');
+if (sello){
+ if ('IntersectionObserver' in window){
+  var ioS = new IntersectionObserver(function(es){
+   es.forEach(function(e){ if (e.isIntersecting){ sello.classList.add('in'); ioS.unobserve(sello); } });
+  }, {threshold: 0.4});
+  ioS.observe(sello);
+  setTimeout(function(){ sello.classList.add('in'); }, 4000);
+ } else {
+  sello.classList.add('in');
+ }
 }
 
 if (location.hash.indexOf('#foto-') === 0){
