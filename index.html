@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Navil — Una Carta Viva</title>
+<style>
+:root{
+ --cream:#fff8ec; --cream2:#fdeed2; --paper:#fffdf6;
+ --gold:#b8860b; --gold2:#d9a92c; --goldsoft:#f3d27a;
+ --wine:#8e2f32; --wine2:#6d1f24; --pine:#2e5d43;
+ --ink:#4a3421; --mut:#9a7d55;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 30%,var(--cream2) 72%,#f7e3ba 100%);
+ color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.8;font-size:18px;
+ -webkit-font-smoothing:antialiased;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snow span{position:absolute;top:-6vh;color:#e9c766;opacity:0;
+ animation:fallDown linear infinite;text-shadow:0 0 8px rgba(217,169,44,.45)}
+@keyframes fallDown{0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:0}
+ 10%{opacity:.55}55%{opacity:.35}100%{transform:translateY(114vh) translateX(4vw) rotate(160deg);opacity:0}}
+.page{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:40px 20px 64px}
+.env{text-align:center;margin-bottom:8px}
+.env .over{letter-spacing:3.5px;font-size:11.5px;color:var(--wine);text-transform:uppercase}
+.env h1{font-family:"Snell Roundhand","Brush Script MT","Apple Chancery","Segoe Script",cursive;
+ font-size:clamp(72px,22vw,120px);font-weight:normal;line-height:1.05;margin:2px 0 0;
+ background:linear-gradient(92deg,#9a6b06,var(--gold2) 45%,#8a5f04 70%,var(--goldsoft));
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 3px 10px rgba(154,107,6,.25))}
+.env .date{color:var(--mut);font-style:italic;font-size:15.5px;margin-top:2px}
+.env .rule{width:150px;height:2px;margin:20px auto 0;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.env .hint{margin-top:16px;font-size:13.5px;font-style:italic;color:var(--mut)}
+.letter{background:linear-gradient(180deg,#fffef9,var(--paper));
+ border:1px solid rgba(184,134,11,.45);border-radius:16px;padding:32px 26px 28px;margin-top:26px;
+ box-shadow:0 24px 55px rgba(142,47,50,.13),0 4px 18px rgba(154,107,6,.12)}
+.letter p{margin-bottom:20px}
+.letter p.salut{font-family:"Snell Roundhand","Brush Script MT","Apple Chancery","Segoe Script",cursive;
+ font-size:34px;color:var(--wine2);line-height:1.3}
+.letter p.dropcap::first-letter{font-size:54px;line-height:.85;color:var(--wine);
+ float:left;padding:7px 10px 0 0;font-style:italic}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.plink{color:#a57608;text-decoration:underline;text-decoration-color:rgba(184,134,11,.6);
+ text-underline-offset:3px;cursor:pointer;font-style:italic;white-space:nowrap;font-weight:bold}
+.plink:active{color:var(--wine)}
+.plink::after{content:" ❧";font-size:12px;color:var(--gold2);text-decoration:none}
+.sign{margin-top:30px;text-align:right}
+.sign .con{font-style:italic;color:var(--mut);font-size:17px}
+.sign .name{font-family:"Snell Roundhand","Brush Script MT","Apple Chancery","Segoe Script",cursive;
+ font-size:44px;color:var(--wine2);margin-top:0;line-height:1.25}
+.sign .name .plink{font-weight:normal;color:var(--wine2);text-decoration-color:rgba(142,47,50,.45)}
+.duo{margin-top:38px;text-align:center}
+.duo h2{font-family:"Snell Roundhand","Brush Script MT","Apple Chancery","Segoe Script",cursive;
+ font-weight:normal;font-size:40px;color:var(--wine2)}
+.duo .pair{display:flex;gap:14px;justify-content:center;margin-top:16px}
+.duo figure{flex:1;max-width:300px}
+.duo .fr{border:2px solid var(--gold2);border-radius:14px;overflow:hidden;
+ box-shadow:0 14px 36px rgba(142,47,50,.18);background:#fff}
+.duo img{display:block;width:100%;height:300px;object-fit:cover;object-position:center 22%}
+.duo figure.ella img{object-position:center 18%}
+.duo figcaption{margin-top:8px;font-family:"Snell Roundhand","Brush Script MT","Apple Chancery","Segoe Script",cursive;
+ font-size:26px;color:var(--gold)}
+.vsec{margin-top:44px;text-align:center}
+.vsec h2{font-family:"Snell Roundhand","Brush Script MT","Apple Chancery","Segoe Script",cursive;
+ font-weight:normal;font-size:38px;color:var(--wine2);line-height:1.25}
+.vsec .vframe{margin-top:18px;border:2px solid var(--gold2);border-radius:16px;overflow:hidden;
+ box-shadow:0 18px 44px rgba(142,47,50,.2);background:#000}
+.vsec video{display:block;width:100%}
+.vsec .vcap{margin-top:10px;font-size:14px;font-style:italic;color:var(--mut)}
+.seal{margin:42px auto 6px;width:132px;height:132px;border-radius:50%;position:relative;
+ background:radial-gradient(circle at 35% 30%,#a83a3e,var(--wine2) 72%);
+ border:2px solid var(--gold2);transform:rotate(-7deg);
+ box-shadow:0 10px 30px rgba(109,31,36,.35),inset 0 0 0 5px rgba(243,210,122,.25);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.seal .h{color:var(--goldsoft);font-size:21px;line-height:1}
+.seal b{color:#ffe9a8;font-size:12.5px;letter-spacing:1.6px;margin-top:4px;font-family:Georgia,serif}
+.seal small{color:#f3d9c8;font-size:8.6px;letter-spacing:1.2px;margin-top:3px;padding:0 14px;line-height:1.5}
+.brand{text-align:center;margin-top:16px;color:var(--mut);font-size:12.5px;letter-spacing:1px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(43,16,10,.94);display:none;
+ flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb .fr{border:2px solid var(--gold2);border-radius:14px;overflow:hidden;max-width:100%;
+ box-shadow:0 24px 70px rgba(0,0,0,.7);background:#000;line-height:0}
+.lb img{max-width:100%;max-height:74vh;display:block}
+.lb .cap{margin-top:16px;color:#fdf3dd;font-style:italic;text-align:center;max-width:520px;font-size:16.5px;line-height:1.6}
+.lb .x{margin-top:18px;color:#3a2403;background:linear-gradient(92deg,var(--gold2),var(--goldsoft));
+ border:none;font-family:Georgia,serif;font-weight:bold;font-size:15.5px;padding:11px 26px;border-radius:24px;cursor:pointer}
+@media(max-width:480px){body{font-size:17px}.letter{padding:26px 19px 22px}.duo img{height:230px}}
+</style></head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="page">
+ <div class="env">
+  <div class="over">Una carta viva · Solo para ti</div>
+  <h1>Navil</h1>
+  <div class="date">Navidad · 2026</div>
+  <div class="rule"></div>
+  <div class="hint">Léela despacio… y toca las palabras en dorado: guardan algo para ti. ❧</div>
+ </div>
+
+ <article class="letter">
+  <p class="salut reveal">Buenos días, <span class="plink" data-k="ella">Navil</span>.</p>
+  <p class="reveal dropcap">En esta Navidad quiero que sepas algo que llevo en el corazón: sé que sientes que la relación no va bien, y no te voy a decir que no lo noto.</p>
+  <p class="reveal">Pero mi mayor anhelo es que estemos bien, y seguiré tratando de mejorar cada día.</p>
+  <p class="reveal">Para mí es bien importante pasar esta Navidad y este nuevo año contigo; nunca lo he podido hacer, y lo deseo de verdad.</p>
+  <p class="reveal">Quiero que sepas que tú eres <span class="plink" data-k="familia">mi única familia</span> ahora mismo, tú y tu familia extendida; yo no tengo a más nadie.</p>
+  <p class="reveal">La estoy pasando mal y cargo con muchas cosas que tú no sabes.</p>
+  <p class="reveal">Solo te pido que me des la oportunidad de acompañarme en este mal momento, y que veamos el próximo año como algo bueno, <span class="plink" data-k="bonito">algo bonito</span>, juntos.</p>
+  <div class="sign reveal">
+   <div class="con">Con amor,</div>
+   <div class="name"><span class="plink" data-k="firma">tu Omar</span></div>
+  </div>
+ </article>
+
+ <section class="duo reveal" id="cierre">
+  <h2>Nosotros dos</h2>
+  <div class="pair">
+   <figure class="ella">
+    <div class="fr"><img src="navil.jpg" alt="Navil"></div>
+    <figcaption>Navil</figcaption>
+   </figure>
+   <figure class="el">
+    <div class="fr"><img src="omar.jpg" alt="Omar"></div>
+    <figcaption>Omar</figcaption>
+   </figure>
+  </div>
+ </section>
+
+ <section class="vsec reveal">
+  <h2>Y pa' que lo escuches de mi voz…</h2>
+  <div class="vframe">
+   <video controls playsinline preload="metadata" poster="poster.jpg">
+    <source src="video.mp4" type="video/mp4">
+   </video>
+  </div>
+  <div class="vcap">La misma carta, leída en voz alta — dale play cuando estés lista.</div>
+ </section>
+
+ <div class="seal" aria-label="Sello de la carta">
+  <div class="h">♥</div>
+  <b>O ♥ N</b>
+  <small>CON AMOR · NAVIDAD 2026</small>
+ </div>
+ <div class="brand">UNA CARTA VIVA — HECHA A MANO, SOLO PARA TI</div>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-label="Foto en grande">
+ <div class="fr"><img id="lbImg" src="" alt="Foto en grande"></div>
+ <div class="cap" id="lbCap"></div>
+ <button class="x" id="lbClose">Seguir leyendo ♥</button>
+</div>
+
+<script>
+var FOTOS = {
+ ella:    {src: "navil.jpg", cap: "Tú, Navil — la dueña de esta carta."},
+ familia: {src: "omar.jpg",  cap: "Omar — tu familia, el que te escribe estas líneas."},
+ bonito:  {src: "navil.jpg", cap: "Que el próximo año nos encuentre juntos."},
+ firma:   {src: "omar.jpg",  cap: "Tu Omar — el de esta firma, el de siempre."}
+};
+var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+function abrirFoto(k){
+ var f = FOTOS[k]; if(!f) return;
+ lbImg.src = f.src;
+ lbCap.textContent = f.cap;
+ lb.classList.add('open');
+ document.body.style.overflow = 'hidden';
+}
+function cerrarFoto(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+var links = document.querySelectorAll('.plink');
+for (var i = 0; i < links.length; i++){
+ links[i].addEventListener('click', function(){ abrirFoto(this.getAttribute('data-k')); });
+}
+document.getElementById('lbClose').addEventListener('click', cerrarFoto);
+lb.addEventListener('click', function(e){ if (e.target === lb) cerrarFoto(); });
+
+var snow = document.getElementById('snow');
+for (var s = 0; s < 22; s++){
+ var sp = document.createElement('span');
+ sp.textContent = '❄';
+ sp.style.left = (Math.random() * 100) + 'vw';
+ sp.style.fontSize = (9 + Math.random() * 13) + 'px';
+ sp.style.animationDuration = (11 + Math.random() * 14) + 's';
+ sp.style.animationDelay = (-Math.random() * 22) + 's';
+ snow.appendChild(sp);
+}
+
+var rev = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window){
+ var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+ }, {threshold: 0.12});
+ rev.forEach(function(el){ io.observe(el); });
+} else {
+ rev.forEach(function(el){ el.classList.add('in'); });
+}
+
+if (location.hash.indexOf('#foto-') === 0){
+ abrirFoto(location.hash.replace('#foto-', ''));
+}
+</script>
+</body></html>
